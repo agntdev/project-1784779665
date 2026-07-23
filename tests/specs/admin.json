@@ -1,19 +1,70 @@
 [
   {
-    "name": "/admin",
+    "name": "/admin shows the admin panel",
     "steps": [
       {
+        "send": { "text": "/admin" },
         "expect": [
           {
             "method": "sendMessage",
             "payload": {
-              "text": "Admin interface for adding/listing stories"
+              "text": "⚙️ Admin Panel\n\nकहानियाँ प्रबंधित करें:",
+              "reply_markup": {
+                "inline_keyboard": [
+                  [{ "text": "📚 कहानी जोड़ें", "callback_data": "admin:add" }],
+                  [{ "text": "📖 कहानियाँ देखें", "callback_data": "admin:list:page:0" }],
+                  [{ "text": "📊 रिपोर्ट", "callback_data": "admin:digest" }],
+                  [{ "text": "⬅️ मेनू", "callback_data": "menu:main" }]
+                ]
+              }
             }
           }
-        ],
-        "send": {
-          "text": "/admin"
-        }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "admin add story flow",
+    "steps": [
+      {
+        "send": { "text": "/admin" },
+        "expect": [
+          { "method": "sendMessage" }
+        ]
+      },
+      {
+        "send": { "callback": "admin:add" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "📚 कहानी का शीर्षक लिखें:"
+            }
+          }
+        ]
+      },
+      {
+        "send": { "text": "Test Story" },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "📝 अब कहानी का मुख्य भाग लिखें:"
+            }
+          }
+        ]
+      },
+      {
+        "send": { "text": "This is a test story body." },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "✅ \"Test Story\" कहानी जोड़ दी गई!"
+            }
+          }
+        ]
       }
     ]
   }
