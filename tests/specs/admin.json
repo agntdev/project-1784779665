@@ -1,0 +1,20 @@
+[
+  {
+    "name": "/admin",
+    "steps": [
+      {
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "Admin interface for adding/listing stories"
+            }
+          }
+        ],
+        "send": {
+          "text": "/admin"
+        }
+      }
+    ]
+  }
+]
