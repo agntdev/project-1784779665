@@ -1,19 +1,56 @@
 [
   {
-    "name": "नयी कहानी",
+    "name": "story request shows a new story",
     "steps": [
       {
+        "send": { "callback": "story:request" },
         "expect": [
+          { "method": "answerCallbackQuery" },
           {
-            "method": "sendMessage",
+            "method": "editMessageText",
             "payload": {
-              "text": "Request new Mama-Bhanja story"
+              "text": "📖 लालची कुत्ता\n\nएक गाँव में एक कुत्ता रहता था। वह हमेशा भूखा रहता था। एक दिन उसे एक रोटी मिली। वह बहुत खुश हुआ। वह रोटी लेकर एक पेड़ के नीचे बैठ गया। तभी एक लोमड़ी आई। लोमड़ी ने कहा, 'अरे दोस्त, तुम पास में एक और रोटी रखी है।' कुत्ता ने पीछे मुड़कर देखा। इतने में लोमड़ी ने उसकी रोटी चुरा ली और भाग गई। कुत्ता को बहुत दुख हुआ। उसने सीखा कि लालच बुरी है।\n\n💡 लालच में हम जो है वह भी खो देते हैं।",
+              "reply_markup": {
+                "inline_keyboard": [
+                  [{ "text": "एक और", "callback_data": "story:request" }],
+                  [{ "text": "📋 साझा करें", "callback_data": "story:share:story_1" }],
+                  [{ "text": "⬅️ मुख्य मेनू", "callback_data": "menu:main" }]
+                ]
+              }
             }
           }
-        ],
-        "send": {
-          "callback": "story:request"
-        }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "story request tracks seen stories and shows different story on second request",
+    "steps": [
+      {
+        "send": { "callback": "story:request" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          { "method": "editMessageText" }
+        ]
+      },
+      {
+        "send": { "callback": "story:request" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "📖 चालाक लोमड़ी\n\nएक लोमड़ी जंगल में रहती थी। एक दिन उसे एक पेड़ पर अंगूर दिखे। वह अंगूर तोड़ना चाहती थी लेकिन पेड़ बहुत ऊँचा था। उसने बहुत कोशिश की लेकिन अंगूर नहीं मिले। वह जाते-जाते बोली, 'ये अंगूर खट्टे हैं।' मामा ने भाँजे को सिखाया कि जो चीज हमें नहीं मिलती उसे बुरा कहना गलत है।\n\n💡 जो न मिले उसे बुरा मत कहो।",
+              "reply_markup": {
+                "inline_keyboard": [
+                  [{ "text": "एक और", "callback_data": "story:request" }],
+                  [{ "text": "📋 साझा करें", "callback_data": "story:share:story_2" }],
+                  [{ "text": "⬅️ मुख्य मेनू", "callback_data": "menu:main" }]
+                ]
+              }
+            }
+          }
+        ]
       }
     ]
   }
